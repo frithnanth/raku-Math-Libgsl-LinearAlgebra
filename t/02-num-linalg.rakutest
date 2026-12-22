@@ -668,16 +668,28 @@ subtest 'Bidiagonalization' => {
 
   my Math::Libgsl::Vector ($diag, $sdiag);
   my Math::Libgsl::Matrix ($U, $V);
-  my @sol2 = -0.8944271909999157, -0.44721359549995793, -0.44721359549995793, 0.8944271909999159;
+  my @sol2 = -0.8944271909999157, -0.4472135954999579, -0.4472135954999579, 0.8944271909999159;
 
   ($U, $V, $diag, $sdiag) = bidiag-unpack($A, $tau_U, $tau_V);
+
+is $U[0; 0], @sol2[0], 'test1';
+is $U[0; 1], @sol2[1], 'test2';
+is $U[1; 0], @sol2[2], 'test3';
+is $U[1; 1], @sol2[3], 'test4';
+is $V[0; 0], 1, 'test5';
+is $V[0; 1], 0, 'test6';
+is $V[1; 0], 0, 'test7';
+is $V[1; 1], 1, 'test8';
+is $diag[0], -1.118033988749895, 'test9';
+is $diag[1], 0.07453559924999298, 'test10';
+
   ok ([&&] ((gather for ^2 X ^2 -> ($i, $j) { take $U[$i; $j] }) Z≅ @sol2))
       &&
      ([&&] ((gather for ^2 X ^2 -> ($i, $j) { take $V[$i; $j] }) Z≅ (1, 0, 0, 1)))
       &&
      ([&&] ($diag[^2] Z≅ (-1.118033988749895, 0.07453559924999298)))
       &&
-     $sdiag[0] == -0.5962847939999438, 'bidiag-decomp';
+     $sdiag[0] == -0.5962847939999438, 'bidiag-decomp unpack';
 }
 
 subtest 'Householder Transformations' => {
