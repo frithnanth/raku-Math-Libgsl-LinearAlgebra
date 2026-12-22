@@ -7,19 +7,12 @@ use Math::Libgsl::Raw::Complex :ALL;
 use Math::Libgsl::Raw::Matrix :ALL;
 use Math::Libgsl::Raw::Matrix::Complex64 :ALL;
 use Math::Libgsl::Raw::Permutation :ALL;
+use Math::Libgsl::Constants;
 
 constant GSLHELPER = %?RESOURCES<libraries/gslhelper>;
 
 sub LIB {
-  run('/sbin/ldconfig', '-p', :chomp, :out)
-    .out
-    .slurp(:close)
-    .split("\n")
-    .grep(/^ \s+ libgsl\.so\. \d+ /)
-    .sort
-    .head
-    .comb(/\S+/)
-    .head;
+  $DYLIB-LOC
 }
 
 # LU Decomposition

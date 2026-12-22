@@ -16,11 +16,11 @@
   "builder": "Distribution::Builder::MakeFromJSON",
   "depends": [
     "Distribution::Builder::MakeFromJSON",
-    "Math::Libgsl::Constants",
-    "Math::Libgsl::Matrix",
-    "Math::Libgsl::Permutation",
-    "Math::Libgsl::BLAS",
-    "Math::Libgsl::Random"
+    "Math::Libgsl::Constants:ver<0.0.14+>",
+    "Math::Libgsl::Matrix:ver<0.6.4+>",
+    "Math::Libgsl::Permutation:ver<0.1.2+>",
+    "Math::Libgsl::BLAS:ver<0.0.7+>",
+    "Math::Libgsl::Random:ver<0.1.2+>"
   ],
   "description": "An interface to libgsl, the Gnu Scientific Library - Linear Algebra.",
   "license": "Artistic-2.0",
