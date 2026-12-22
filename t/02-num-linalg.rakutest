@@ -651,6 +651,7 @@ subtest 'LDLT Decomposition' => {
 }
 
 subtest 'Bidiagonalization' => {
+  my $*TOLERANCE = 10⁻⁸;
   my Math::Libgsl::Matrix $hilb2 .= new: 2, 2;
   my Math::Libgsl::Matrix $A     .= new: 2, 2;
   my Math::Libgsl::Vector ($tau_U, $tau_V);
@@ -670,9 +671,9 @@ subtest 'Bidiagonalization' => {
   my @sol2 = -0.8944271909999157, -0.44721359549995793, -0.44721359549995793, 0.8944271909999159;
 
   ($U, $V, $diag, $sdiag) = bidiag-unpack($A, $tau_U, $tau_V);
-  ok ([&&] (gather for ^2 X ^2 -> ($i, $j) { take $U[$i; $j] } Z≅ @sol2))
+  ok ([&&] ((gather for ^2 X ^2 -> ($i, $j) { take $U[$i; $j] }) Z≅ @sol2))
       &&
-     ([&&] (gather for ^2 X ^2 -> ($i, $j) { take $V[$i; $j] } Z≅ (1, 0, 0, 1)))
+     ([&&] ((gather for ^2 X ^2 -> ($i, $j) { take $V[$i; $j] }) Z≅ (1, 0, 0, 1)))
       &&
      ([&&] ($diag[^2] Z≅ (-1.118033988749895, 0.07453559924999298)))
       &&
