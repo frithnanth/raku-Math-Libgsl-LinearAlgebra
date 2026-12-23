@@ -1,6 +1,7 @@
 Revision history for Math-Libgsl-LinearAlgebra
 
 {{$NEXT}}
+    - Add support for MacOS
 
 0.0.4  2024-02-05T11:48:57Z
     - Drop the obsolete .absolute call :-)
